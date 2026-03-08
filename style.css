@@ -1,5 +1,3 @@
-/* style.css */
-
 * {
     margin: 0;
     padding: 0;
@@ -7,193 +5,269 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    background: linear-gradient(135deg, #f8e1e9 0%, #ffd9e8 50%, #ffe4f3 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     position: relative;
     overflow-x: hidden;
 }
 
-h1 {
-    color: #fff;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-    font-size: 2.5em;
-    margin-bottom: 30px;
-    animation: fadeInDown 1s ease;
-}
-
-input, select, button {
-    padding: 15px 25px;
-    margin: 10px;
-    border: none;
-    border-radius: 50px;
-    font-size: 1.1em;
-    outline: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-input {
-    background: rgba(255, 255, 255, 0.9);
-    width: 250px;
-}
-
-input:focus {
-    transform: scale(1.05);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-}
-
-select {
-    background: rgba(255, 255, 255, 0.9);
-    cursor: pointer;
-    min-width: 150px;
-}
-
-select:hover {
-    background: #fff;
-}
-
-button {
-    background: #ff6b6b;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border: 2px solid transparent;
-}
-
-button:hover {
-    background: #ff5252;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
-}
-
-button:active {
-    transform: translateY(0);
-}
-
-#output {
-    margin-top: 40px;
-    padding: 30px;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-    font-size: 1.5em;
-    color: #333;
-    text-align: center;
-    max-width: 600px;
-    animation: slideUp 0.5s ease;
-    border: 3px solid #fff;
-}
-
-/* Стили для конфетти */
-.confetti {
-    position: fixed;
-    top: -10px;
-    width: 10px;
-    height: 10px;
-    background: #ffd93d;
-    border-radius: 50%;
-    animation: fall linear forwards;
-    pointer-events: none;
-    z-index: 1000;
-}
-
-/* Разноцветное конфетти */
-.confetti:nth-child(3n) {
-    background: #ff6b6b;
-    width: 8px;
-    height: 8px;
-}
-
-.confetti:nth-child(3n+1) {
-    background: #4ecdc4;
-    width: 12px;
-    height: 12px;
-    border-radius: 2px;
-}
-
-.confetti:nth-child(3n+2) {
-    background: #ffe66d;
-    width: 10px;
-    height: 15px;
-    border-radius: 2px 10px 2px 10px;
-}
-
-/* Анимации */
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(100vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-/* Адаптивный дизайн для мобильных устройств */
-@media (max-width: 768px) {
-    h1 {
-        font-size: 2em;
-    }
-    
-    input, select, button {
-        width: 100%;
-        max-width: 300px;
-        margin: 10px auto;
-    }
-    
-    #output {
-        font-size: 1.2em;
-        padding: 20px;
-        margin: 20px 10px;
-    }
-}
-
-/* Дополнительные украшения */
+/* Фоновые цветы */
 body::before {
-    content: "🌸";
+    content: '🌸';
     position: absolute;
     top: 20px;
     left: 20px;
-    font-size: 3em;
+    font-size: 60px;
     opacity: 0.3;
-    animation: rotate 10s linear infinite;
+    animation: float 6s ease-in-out infinite;
 }
 
 body::after {
-    content: "🌷";
+    content: '🌷';
     position: absolute;
     bottom: 20px;
     right: 20px;
-    font-size: 3em;
+    font-size: 60px;
     opacity: 0.3;
-    animation: rotate 10s linear infinite reverse;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #8b4f6c;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+    animation: glow 3s ease-in-out infinite;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(139, 79, 108, 0.2),
+                0 0 0 2px rgba(255, 255, 255, 0.8) inset;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-field, .select-field {
+    width: 100%;
+    padding: 18px 25px;
+    font-size: 1.1rem;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+    outline: none;
+    color: #4a2c3b;
+    font-weight: 500;
+}
+
+.input-field:focus, .select-field:focus {
+    border-color: #c97b9d;
+    box-shadow: 0 0 20px rgba(201, 123, 157, 0.3);
+    transform: scale(1.02);
+}
+
+.input-field::placeholder {
+    color: #b38b9c;
+    font-style: italic;
+}
+
+.select-field {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%238b4f6c'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 20px;
+}
+
+.generate-btn {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #c97b9d, #a85e82);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(201, 123, 157, 0.4);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.generate-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.generate-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(201, 123, 157, 0.6);
+}
+
+.generate-btn:hover::before {
+    left: 100%;
+}
+
+.generate-btn:active {
+    transform: translateY(0);
+}
+
+.output-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 30px;
+    min-height: 150px;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #4a2c3b;
+    text-align: center;
+    border: 2px dashed #c97b9d;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    word-wrap: break-word;
+    transition: all 0.5s ease;
+    animation: fadeIn 0.5s ease;
+}
+
+/* Конфетти */
+.confetti {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background-color: #ffb3c6;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    animation: fall linear forwards;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.confetti::before {
+    content: '🌸';
+    font-size: 12px;
+    position: absolute;
+    top: -15px;
+    left: -5px;
+    opacity: 0.7;
+}
+
+/* Анимации */
+@keyframes fall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+    }
+    50% {
+        text-shadow: 2px 2px 20px #ff9ebb, 2px 2px 30px #ffb3c6;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Декоративные элементы */
+.decoration {
+    position: absolute;
+    font-size: 30px;
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.8rem;
+    }
+    
+    .card {
+        padding: 30px 20px;
+    }
+    
+    .output-card {
+        font-size: 1.2rem;
+        padding: 20px;
+    }
+    
+    body::before, body::after {
+        font-size: 40px;
+    }
+}
+
+/* Дополнительные цветочные элементы */
+.flower-1 {
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    font-size: 40px;
+    opacity: 0.2;
+    animation: rotate 20s linear infinite;
+}
+
+.flower-2 {
+    position: absolute;
+    bottom: 15%;
+    right: 5%;
+    font-size: 50px;
+    opacity: 0.2;
+    animation: rotate 25s linear infinite reverse;
 }
 
 @keyframes rotate {
@@ -203,4 +277,22 @@ body::after {
     to {
         transform: rotate(360deg);
     }
+}
+
+/* Стили для скроллбара */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ffe4f3;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c97b9d;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a85e82;
 }
